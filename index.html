@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    width: 300px;
+    animation: pop 0.6s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    margin: 10px 0;
+  }
+
+  input {
+    padding: 10px;
+    width: 90%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    font-size: 16px;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d88;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #e6005c;
+  }
+
+  .result {
+    display: none;
+    margin-top: 15px;
+  }
+
+  .result img {
+    width: 180px;
+    border-radius: 15px;
+    margin: 10px 0;
+  }
+
+  .heart {
+    font-size: 24px;
+    animation: beat 1s infinite;
+  }
+
+  @keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>💖 Valentine 💖</h1>
+
+  <input type="text" id="name" placeholder="Enter your name ❤️">
+  <br>
+  <button onclick="showLove()">Click 💌</button>
+
+  <div class="result" id="result">
+    <h2>💖 YAY!!! 💖</h2>
+    <p id="msg"></p>
+    <img src="https://i.imgur.com/3ZQ3Z6M.png" alt="couple">
+    <p class="heart">❤️ I love you ❤️</p>
+  </div>
+</div>
+
+<script>
+function showLove() {
+  var name = document.getElementById("name").value;
+  if(name.trim() === "") {
+    alert("Name enter pannunga 😊");
+    return;
+  }
+  document.getElementById("msg").innerText =
+    name + ", this is the best decision ever 💕";
+  document.getElementById("result").style.display = "block";
+}
+</script>
+
+</body>
+</html>
